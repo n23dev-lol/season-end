@@ -1,0 +1,46 @@
+# ============================================================
+#  SeasonEnd 1.0.0  -  Paper / Purpur 1.21.x  -  Java 21
+# ============================================================
+# Placeholders in messages: {player} {amount} {x} {y} {z} {world}
+# Colour codes use &. Edit, then /seasonend reload.
+
+# ---------------- Ender Dragon reward ----------------
+# The player who lands the final blow on the Ender Dragon gets this item.
+# It goes straight to their inventory (dropped at their feet when full). Works on every dragon kill.
+dragon-reward:
+  enabled: true
+  item: BEDROCK
+  amount: 1
+  message: "&5&lThe dragon has fallen! &7You received &f{amount}x Bedrock&7."
+  # Server wide message, leave empty ("") for none.
+  broadcast: "&5{player} &7has slain the Ender Dragon!"
+
+# ---------------- Coordinate hints ----------------
+# While a player holds the item (main hand or off hand) the coordinates are shown on THEIR action bar only.
+hints:
+  # how often the action bar is refreshed (20 ticks = 1 second). Keep it 20 or lower.
+  interval-ticks: 20
+
+  # Holding a Bedrock block: leads to the altar / forge of the Sovereign Mace.
+  bedrock:
+    enabled: true
+    world: "world"
+    x: 0
+    y: 64
+    z: 0
+    message: "&5Sovereign altar &8| &f{x}, {y}, {z} &7({world})"
+
+  # Holding the Dragon Egg: leads to another altar / forge.
+  dragon-egg:
+    enabled: true
+    world: "world"
+    x: 0
+    y: 64
+    z: 0
+    message: "&dDragon altar &8| &f{x}, {y}, {z} &7({world})"
+
+# ---------------- Messages ----------------
+messages:
+  prefix: "&8[&5SeasonEnd&8] &7"
+  reload: "Configuration reloaded."
+  no-permission: "&cYou do not have permission."

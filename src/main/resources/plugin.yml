@@ -1,0 +1,18 @@
+name: SeasonEnd
+version: ${project.version}
+main: com.n23.seasonend.SeasonEndPlugin
+api-version: '1.21'
+description: Dragon kill reward and coordinate hints for the season end altars.
+authors: [n23dev]
+
+commands:
+  seasonend:
+    description: SeasonEnd admin command
+    usage: /seasonend <reload|give>
+    aliases: [se]
+    permission: seasonend.admin
+
+permissions:
+  seasonend.admin:
+    description: Use /seasonend
+    default: op
