@@ -11,8 +11,18 @@ commands:
     usage: /seasonend <reload|give>
     aliases: [se]
     permission: seasonend.admin
+  adminjugg:
+    description: Make a player an Admin Juggernaut (toggle) or list them
+    usage: /adminjugg <player|list>
+    permission: seasonend.adminjugg
 
 permissions:
   seasonend.admin:
     description: Use /seasonend
+    default: op
+  seasonend.adminjugg:
+    description: Use /adminjugg
+    default: op
+  seasonend.adminjugg.immune:
+    description: Cannot be banned by an Admin Juggernaut
     default: op

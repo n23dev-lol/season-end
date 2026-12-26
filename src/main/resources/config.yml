@@ -39,6 +39,19 @@ hints:
     z: 0
     message: "&dDragon altar &8| &f{x}, {y}, {z} &7({world})"
 
+# ---------------- Admin Juggernaut (/adminjugg <player>) ----------------
+# A juggernaut gets permanent Strength + Resistance. Everyone they kill with a direct hit gets banned.
+adminjugg:
+  enabled: true
+  strength-amplifier: 2      # 0 = Strength I, 2 = Strength III
+  resistance-amplifier: 2    # 0 = Resistance I, 2 = Resistance III
+  ban-victims: true          # false = only log the kill (dry run)
+  ban-command: "ban {player} {reason}"   # run from the console; no duration = permanent
+  ban-reason: "Slain by the Admin Juggernaut {killer}"
+  ban-delay-ticks: 40        # wait 2 seconds so the victim sees the death screen
+  immune-permission: "seasonend.adminjugg.immune"   # ops have this by default: test with a non-op account
+  announce: ""               # optional broadcast when someone becomes a juggernaut, {player}
+
 # ---------------- Messages ----------------
 messages:
   prefix: "&8[&5SeasonEnd&8] &7"

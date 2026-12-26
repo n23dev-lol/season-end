@@ -18,3 +18,11 @@ Put `BEDROCK: 1` into the Sovereign forge recipe of MaceSMP (`forge.recipes.sove
 ## Commands (permission `seasonend.admin`, default op)
 - `/seasonend reload`
 - `/seasonend give <player>` gives the dragon reward (for testing)
+
+## Admin Juggernaut
+
+`/adminjugg <player>` toggles a player as an Admin Juggernaut (`/adminjugg list` shows them). They get permanent
+Strength III and Resistance III (configurable). Every player they kill with a direct hit is banned with the server's
+`/ban` (permanent by default, command and reason configurable). Players with `seasonend.adminjugg.immune`
+(ops by default) are never banned. Set `adminjugg.ban-victims: false` to test without bans.
+Permission: `seasonend.adminjugg`. The list is saved in `plugins/SeasonEnd/juggernauts.yml`.

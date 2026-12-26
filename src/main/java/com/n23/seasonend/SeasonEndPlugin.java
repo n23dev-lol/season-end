@@ -24,11 +24,14 @@ public final class SeasonEndPlugin extends JavaPlugin {
     /** Item -> the action bar text shown to a player holding it. */
     private final Map<Material, Component> hints = new EnumMap<>(Material.class);
     private BukkitTask hintTask;
+    private AdminJugg adminJugg;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
         getServer().getPluginManager().registerEvents(new DragonListener(this), this);
+        adminJugg = new AdminJugg(this);
+        getServer().getPluginManager().registerEvents(adminJugg, this);
         load();
     }
 
@@ -100,6 +103,13 @@ public final class SeasonEndPlugin extends JavaPlugin {
 
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
+        if (cmd.getName().equalsIgnoreCase("adminjugg")) {
+            if (!sender.hasPermission("seasonend.adminjugg")) {
+                msg(sender, getConfig().getString("messages.no-permission", "&cYou do not have permission."));
+                return true;
+            }
+            return adminJugg.command(sender, args);
+        }
         if (!sender.hasPermission("seasonend.admin")) {
             msg(sender, getConfig().getString("messages.no-permission", "&cYou do not have permission."));
             return true;
@@ -126,6 +136,9 @@ public final class SeasonEndPlugin extends JavaPlugin {
     @Override
     public List<String> onTabComplete(CommandSender sender, Command cmd, String alias, String[] args) {
         List<String> out = new ArrayList<>();
+        if (cmd.getName().equalsIgnoreCase("adminjugg")) {
+            return sender.hasPermission("seasonend.adminjugg") ? adminJugg.complete(args) : out;
+        }
         if (!sender.hasPermission("seasonend.admin")) return out;
         if (args.length == 1) {
             for (String s : List.of("reload", "give")) if (s.startsWith(args[0].toLowerCase(Locale.ROOT))) out.add(s);
@@ -137,7 +150,16 @@ public final class SeasonEndPlugin extends JavaPlugin {
         return out;
     }
 
-    private void msg(CommandSender s, String text) {
-        s.sendMessage(LEGACY.deserialize(getConfig().getString("messages.prefix", "&8[&5SeasonEnd&8] &7") + text));
+    void msg(CommandSender s, String text) {
+        s.sendMessage(LEGACY.deserialize(prefix() + text));
+    }
+
+    String prefix() {
+        return getConfig().getString("messages.prefix", "&8[&5SeasonEnd&8] &7");
+    }
+
+    /** Runs a task on the next tick. */
+    void later(Runnable r) {
+        Bukkit.getScheduler().runTask(this, r);
     }
 }
